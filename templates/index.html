@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">STUDENT ADMINISTRATION</p>
+        <h1>Student Management System</h1>
+        <p class="subtitle">Manage student records from one simple dashboard.</p>
+      </div>
+      <div class="total-card">
+        <span>Total students</span>
+        <strong>{{ total }}</strong>
+      </div>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="alert {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">NEW RECORD</p>
+          <h2>Add a student</h2>
+        </div>
+      </div>
+      <form action="{{ url_for('add_student') }}" method="POST" class="student-form">
+        <label>Full name<input name="name" type="text" placeholder="e.g. Aditi Sharma" required></label>
+        <label>Email address<input name="email" type="email" placeholder="student@example.com" required></label>
+        <label>Course<input name="course" type="text" placeholder="e.g. B.Tech CSE" required></label>
+        <label>Phone number<input name="phone" type="tel" placeholder="Phone number" required></label>
+        <button type="submit">Add student</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading records-heading">
+        <div>
+          <p class="eyebrow">DIRECTORY</p>
+          <h2>Student records</h2>
+        </div>
+        <form action="{{ url_for('index') }}" method="GET" class="search-form">
+          <input name="search" type="search" value="{{ search }}" placeholder="Search name, email or course">
+          <button type="submit" class="secondary">Search</button>
+          {% if search %}<a class="clear-link" href="{{ url_for('index') }}">Clear</a>{% endif %}
+        </form>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Name</th><th>Email</th><th>Course</th><th>Phone</th><th>Actions</th></tr>
+          </thead>
+          <tbody>
+            {% for student in students %}
+              <tr>
+                <td>#{{ student.id }}</td>
+                <td class="student-name">{{ student.name }}</td>
+                <td>{{ student.email }}</td>
+                <td>{{ student.course }}</td>
+                <td>{{ student.phone }}</td>
+                <td class="actions">
+                  <a class="edit-button" href="{{ url_for('edit_student', student_id=student.id) }}">Edit</a>
+                  <form action="{{ url_for('delete_student', student_id=student.id) }}" method="POST" onsubmit="return confirm('Delete this student record?');">
+                    <button class="delete-button" type="submit">Delete</button>
+                  </form>
+                </td>
+              </tr>
+            {% else %}
+              <tr><td colspan="6" class="empty">No student records found. Add your first student above.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <footer>Student Management System · Built with Python, Flask and SQLite</footer>
+  </main>
+</body>
+</html>

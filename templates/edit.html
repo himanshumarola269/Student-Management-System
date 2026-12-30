@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Student</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container narrow">
+    <header class="hero compact">
+      <div>
+        <p class="eyebrow">UPDATE RECORD</p>
+        <h1>Edit student</h1>
+        <p class="subtitle">Update the details and save your changes.</p>
+      </div>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="alert {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    <section class="panel">
+      <form method="POST" class="student-form one-column">
+        <label>Full name<input name="name" value="{{ student.name }}" required></label>
+        <label>Email address<input name="email" type="email" value="{{ student.email }}" required></label>
+        <label>Course<input name="course" value="{{ student.course }}" required></label>
+        <label>Phone number<input name="phone" type="tel" value="{{ student.phone }}" required></label>
+        <div class="form-actions">
+          <button type="submit">Save changes</button>
+          <a class="cancel-button" href="{{ url_for('index') }}">Cancel</a>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
