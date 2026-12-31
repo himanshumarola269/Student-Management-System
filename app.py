@@ -117,7 +117,7 @@ def delete_student(student_id):
     flash("Student deleted successfully.", "success")
     return redirect(url_for("index"))
 
-
+create_table()
 if __name__ == "__main__":
     create_table()
     app.run(debug=True)
